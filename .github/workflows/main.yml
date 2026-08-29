@@ -1,0 +1,40 @@
+name: Build CORE 24 GYM APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Prepare Flutter project
+        run: |
+          flutter create --platforms=android .
+          cp add_member_screen.dart lib/add_member_screen.dart
+          cp dashboard_screen.dart lib/dashboard_screen.dart
+          cp fees_screen.dart lib/fees_screen.dart
+          cp members_screen.dart lib/members_screen.dart
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CORE-24-GYM-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
