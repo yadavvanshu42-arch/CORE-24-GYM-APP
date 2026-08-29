@@ -19,9 +19,11 @@ jobs:
         with:
           channel: stable
 
-      - name: Prepare Flutter project
+      - name: Create Android project
+        run: flutter create --platforms=android .
+
+      - name: Copy screen files into lib
         run: |
-          flutter create --platforms=android .
           cp add_member_screen.dart lib/add_member_screen.dart
           cp dashboard_screen.dart lib/dashboard_screen.dart
           cp fees_screen.dart lib/fees_screen.dart
